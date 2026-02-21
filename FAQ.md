@@ -48,6 +48,18 @@ If you are actively developing and want changes to reflect immediately (hot-relo
 
 *(Note: See `docker/development/README.md` for full details, macOS/Linux vs Windows instructions, etc. The development environment mounts your local folders directly into the containers, so any changes to the code are picked up instantly).*
 
+### Troubleshooting Development Setup Permissions
+
+If `start-dev.sh` fails during `composer install` with a `Target [Sentry\State\HubInterface] is not instantiable` error or `symlink(): Permission denied` during migrations, this is usually caused by Docker on Linux missing write permissions to host-mounted folders.
+
+To fix these permission issues, run the following from the root directory:
+```bash
+mkdir -p backend/vendor backend/bootstrap/cache
+chmod -R 777 backend/bootstrap/cache
+chmod 777 backend/public
+```
+Then run `./start-dev.sh` again.
+
 ## How to Log In as an Administrator
 
 To access the Admin dashboard, you need to elevate a regular user account to a `SUPERADMIN`.

@@ -39,7 +39,9 @@ class Handler extends ExceptionHandler
     public function report(Throwable $e)
     {
         if ($this->shouldReport($e)) {
-            Sentry::captureException($e);
+            if (app()->bound('sentry')) {
+                Sentry::captureException($e);
+            }
         }
 
         parent::report($e);
