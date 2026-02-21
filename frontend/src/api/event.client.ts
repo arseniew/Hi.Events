@@ -93,8 +93,9 @@ export const eventsClient = {
 }
 
 export const eventsClientPublic = {
-    all: async () => {
-        const response = await publicApi.get<GenericPaginatedResponse<Event>>('events');
+    all: async (pagination?: QueryFilters) => {
+        const queryString = pagination ? queryParamsHelper.buildQueryString(pagination) : '';
+        const response = await publicApi.get<GenericPaginatedResponse<Event>>(`events${queryString}`);
         return response.data;
     },
 
